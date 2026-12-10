@@ -25,3 +25,24 @@ The dataset used is based on:
 - **Johns Hopkins COVID‑19 Time Series** COVID-19 dataset.
 - Last update included: `09/03/2023`.
 
+## Pipeline architecture
+
+```mermaid
+flowchart LR
+    A[Raw COVID-19 data] --> B[Data cleaning]
+    B --> C[Transformation]
+    C --> D[Derived metrics]
+    D --> E[BI-ready datasets]
+    E --> F[Power BI]
+```
+
+## Engineering objectives
+
+- Standardize raw time-series data.
+- Handle missing values and inconsistent formats.
+- Generate derived epidemiological indicators.
+- Prepare structured datasets for analytical reporting.
+
+## Dataset scope
+
+This project uses historical Johns Hopkins COVID-19 data. It is a data engineering demonstration, not a live epidemiological monitoring service.
