@@ -1,6 +1,6 @@
 # Automated Data Cleaning Pipeline
 
-This project provides a fully automated pipeline for cleaning, transforming, and analyzing COVID-19 data using Python. It includes integration with Power BI for advanced visualization.
+This project provides a scripted pipeline for cleaning, transforming, and analyzing COVID-19 data using Python. It includes integration with Power BI for advanced visualization.
 
 ## 📌 Overview
 
@@ -46,3 +46,15 @@ flowchart LR
 ## Dataset scope
 
 This project uses historical Johns Hopkins COVID-19 data. It is a data engineering demonstration, not a live epidemiological monitoring service.
+
+## Run it
+
+```bash
+cd etl-pipeline
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python src/extract.py        # download the latest raw files
+python -m src.transform      # writes data/processed/covid_global_cleaned.csv
+```
+
+`src/load.py` optionally loads the result into a local PostgreSQL database named `covid_data`. The Power BI report is `CFR_Covid.pbix`.
